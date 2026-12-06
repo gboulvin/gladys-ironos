@@ -4,173 +4,399 @@
   "name": "IronOS",
   "description": {
     "en": "Pinecil V2 soldering iron (IronOS): temperature, setpoint, voltage, status",
-    "fr": "Intégration IronOS pour Gladys Assistant.",
-    "de": "IronOS-Integration für Gladys Assistant.",
-    "es": "Integración de IronOS para Gladys Assistant."
+    "fr": "Fer à souder Pinecil V2 (IronOS) : température, consigne, tension, état",
+    "de": "Pinecil-V2-Lötkolben (IronOS): Temperatur, Solltemperatur, Spannung, Status",
+    "es": "Soldador Pinecil V2 (IronOS): temperatura, consigna, voltaje y estado"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-ironos:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-ironos/main/cover.png",
   "categories": ["appliances"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "The Pinecil V2 only speaks Bluetooth LE. Run a local Bluetooth bridge near the iron and give its address and the iron address below. Nothing leaves your network.",
+        "fr": "Le Pinecil V2 ne parle qu'en Bluetooth LE. Lancez un pont Bluetooth local près du fer et indiquez ci-dessous son adresse et celle du fer. Rien ne sort de votre réseau.",
+        "de": "Der Pinecil V2 spricht nur Bluetooth LE. Starten Sie eine lokale Bluetooth-Bridge in der Nähe und geben Sie unten deren Adresse und die des Lötkolbens an. Nichts verlässt Ihr Netzwerk.",
+        "es": "El Pinecil V2 solo habla Bluetooth LE. Ejecute un puente Bluetooth local cerca del soldador e indique abajo su dirección y la del soldador. Nada sale de su red."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.home-assistant.io/integrations/iron_os/",
+          "label": {
+            "en": "Home Assistant IronOS integration",
+            "fr": "Intégration IronOS de Home Assistant",
+            "de": "IronOS-Integration von Home Assistant",
+            "es": "Integración IronOS de Home Assistant"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "bridge_url",
+      "type": "string",
+      "label": {
+        "en": "Bluetooth bridge URL",
+        "fr": "URL du pont Bluetooth",
+        "de": "URL der Bluetooth-Bridge",
+        "es": "URL del puente Bluetooth"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "Local address of the bridge that reaches the iron over Bluetooth.",
+        "fr": "Adresse locale du pont qui joint le fer en Bluetooth.",
+        "de": "Lokale Adresse der Bridge, die den Lötkolben per Bluetooth erreicht.",
+        "es": "Dirección local del puente que alcanza el soldador por Bluetooth."
+      },
+      "placeholder": {
+        "en": "e.g. http://192.168.1.50:8765",
+        "fr": "ex. http://192.168.1.50:8765",
+        "de": "z. B. http://192.168.1.50:8765",
+        "es": "p. ej. http://192.168.1.50:8765"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "address",
+      "type": "string",
+      "label": {
+        "en": "Pinecil address",
+        "fr": "Adresse du Pinecil",
+        "de": "Pinecil-Adresse",
+        "es": "Dirección del Pinecil"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "description": {
+        "en": "Bluetooth address of the iron (it identifies the device in Gladys).",
+        "fr": "Adresse Bluetooth du fer (elle identifie l'appareil dans Gladys).",
+        "de": "Bluetooth-Adresse des Lötkolbens (sie identifiziert das Gerät in Gladys).",
+        "es": "Dirección Bluetooth del soldador (identifica el dispositivo en Gladys)."
+      },
+      "placeholder": {
+        "en": "e.g. AA:BB:CC:DD:EE:FF",
+        "fr": "ex. AA:BB:CC:DD:EE:FF",
+        "de": "z. B. AA:BB:CC:DD:EE:FF",
+        "es": "p. ej. AA:BB:CC:DD:EE:FF"
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the iron is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du fer, en secondes (une minute minimum).",
+        "de": "Wie oft der Lötkolben gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Con qué frecuencia se lee el soldador, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 60,
       "min": 60,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "mode_changed",
+      "label": {
+        "en": "Iron status changed",
+        "fr": "État du fer modifié",
+        "de": "Status des Lötkolbens geändert",
+        "es": "Estado del soldador cambiado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The iron went to another mode (idle, soldering, boost, sleeping...).",
+        "fr": "Le fer est passé dans un autre mode (repos, soudure, boost, veille...).",
+        "de": "Der Lötkolben wechselte in einen anderen Modus (Ruhe, Löten, Boost, Ruhemodus ...).",
+        "es": "El soldador pasó a otro modo (reposo, soldando, boost, dormido...)."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Iron",
+            "fr": "Fer",
+            "de": "Lötkolben",
+            "es": "Soldador"
+          }
         },
         {
-          "key": "target",
+          "key": "mode",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "New status",
+            "fr": "Nouvel état",
+            "de": "Neuer Status",
+            "es": "Nuevo estado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "idle",
+              "label": {
+                "en": "Idle",
+                "fr": "Au repos",
+                "de": "Ruhe",
+                "es": "En reposo"
+              }
+            },
+            {
+              "value": "soldering",
+              "label": {
+                "en": "Soldering",
+                "fr": "Soudure",
+                "de": "Löten",
+                "es": "Soldando"
+              }
+            },
+            {
+              "value": "boost",
+              "label": {
+                "en": "Boost",
+                "fr": "Boost",
+                "de": "Boost",
+                "es": "Boost"
+              }
+            },
+            {
+              "value": "sleeping",
+              "label": {
+                "en": "Sleeping",
+                "fr": "En veille",
+                "de": "Ruhemodus",
+                "es": "Durmiendo"
+              }
+            },
+            {
+              "value": "settings",
+              "label": {
+                "en": "Settings",
+                "fr": "Réglages",
+                "de": "Einstellungen",
+                "es": "Ajustes"
+              }
+            },
+            {
+              "value": "debug",
+              "label": {
+                "en": "Debug",
+                "fr": "Débogage",
+                "de": "Debug",
+                "es": "Depuración"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "mode",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "New status",
+            "fr": "Nouvel état",
+            "de": "Neuer Status",
+            "es": "Nuevo estado"
+          }
+        },
+        {
+          "key": "previous_mode",
+          "type": "string",
+          "label": {
+            "en": "Previous status",
+            "fr": "État précédent",
+            "de": "Voriger Status",
+            "es": "Estado anterior"
+          }
+        }
+      ]
+    },
+    {
+      "key": "temperature_reached",
+      "label": {
+        "en": "Tip at temperature",
+        "fr": "Panne à température",
+        "de": "Spitze auf Temperatur",
+        "es": "Punta a temperatura"
+      },
+      "description": {
+        "en": "The tip just reached the setpoint and is ready to solder.",
+        "fr": "La panne vient d’atteindre la consigne et est prête à souder.",
+        "de": "Die Spitze hat die Solltemperatur erreicht und ist zum Löten bereit.",
+        "es": "La punta acaba de alcanzar la consigna y está lista para soldar."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Iron",
+            "fr": "Fer",
+            "de": "Lötkolben",
+            "es": "Soldador"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Tip temperature (°C)",
+            "fr": "Température de la panne (°C)",
+            "de": "Spitzentemperatur (°C)",
+            "es": "Temperatura de la punta (°C)"
+          }
+        },
+        {
+          "key": "setpoint",
+          "type": "number",
+          "label": {
+            "en": "Setpoint (°C)",
+            "fr": "Consigne (°C)",
+            "de": "Solltemperatur (°C)",
+            "es": "Consigna (°C)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "set_setpoint",
+      "label": {
+        "en": "Set the iron setpoint",
+        "fr": "Régler la consigne du fer",
+        "de": "Solltemperatur einstellen",
+        "es": "Ajustar la consigna del soldador"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Change the target tip temperature of the iron.",
+        "fr": "Change la température cible de la panne du fer.",
+        "de": "Ändert die Zieltemperatur der Lötspitze.",
+        "es": "Cambia la temperatura objetivo de la punta del soldador."
       },
       "timeout_seconds": 15,
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Temperature (°C)",
+            "fr": "Température (°C)",
+            "de": "Temperatur (°C)",
+            "es": "Temperatura (°C)"
+          },
+          "required": true,
+          "default": 320,
+          "min": 10,
+          "max": 450
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "setpoint",
+          "type": "number",
+          "label": {
+            "en": "Applied setpoint (°C)",
+            "fr": "Consigne appliquée (°C)",
+            "de": "Eingestellte Solltemperatur (°C)",
+            "es": "Consigna aplicada (°C)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh",
+      "label": {
+        "en": "Read the iron now",
+        "fr": "Lire le fer maintenant",
+        "de": "Lötkolben jetzt auslesen",
+        "es": "Leer el soldador ahora"
+      },
+      "description": {
+        "en": "Read the iron right away and return its tip temperature and status.",
+        "fr": "Lit le fer tout de suite et renvoie sa température et son état.",
+        "de": "Liest den Lötkolben sofort aus und gibt Temperatur und Status zurück.",
+        "es": "Lee el soldador al instante y devuelve su temperatura y estado."
+      },
+      "timeout_seconds": 15,
+      "outputs": [
+        {
+          "key": "tip_temperature",
+          "type": "number",
+          "label": {
+            "en": "Tip temperature (°C)",
+            "fr": "Température de la panne (°C)",
+            "de": "Spitzentemperatur (°C)",
+            "es": "Temperatura de la punta (°C)"
+          }
+        },
+        {
+          "key": "setpoint",
+          "type": "number",
+          "label": {
+            "en": "Setpoint (°C)",
+            "fr": "Consigne (°C)",
+            "de": "Solltemperatur (°C)",
+            "es": "Consigna (°C)"
+          }
+        },
+        {
+          "key": "status",
+          "type": "string",
+          "label": {
+            "en": "Status",
+            "fr": "État",
+            "de": "Status",
+            "es": "Estado"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
+      "key": "iron_status",
+      "label": {
+        "en": "Soldering iron",
+        "fr": "Fer à souder",
+        "de": "Lötkolben",
+        "es": "Soldador"
+      },
       "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+        "en": "Live tip temperature, setpoint, voltage and status of the Pinecil.",
+        "fr": "Température de la panne, consigne, tension et état du Pinecil en direct.",
+        "de": "Spitzentemperatur, Solltemperatur, Spannung und Status des Pinecil live.",
+        "es": "Temperatura de la punta, consigna, voltaje y estado del Pinecil en directo."
       },
       "icon": "activity",
       "action_timeout_seconds": 15

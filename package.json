@@ -2,7 +2,7 @@
   "name": "gladys-ironos",
   "version": "1.0.0",
   "private": true,
-  "description": "Official starter template to build an external integration for Gladys Assistant with the JavaScript SDK.",
+  "description": "IronOS integration for Gladys Assistant: Pinecil V2 soldering iron.",
   "type": "module",
   "main": "index.js",
   "scripts": {

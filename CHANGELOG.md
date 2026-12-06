@@ -12,6 +12,17 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the IronOS integration, created from the Gladys JavaScript template.
+- First version of the IronOS integration for the Pinecil V2: tip temperature, writable setpoint, input voltage, handle temperature, power and status, read through a local Bluetooth bridge.
+- Scene triggers `mode_changed` and `temperature_reached`, scene actions `set_setpoint` and `refresh`, and the `iron_status` dashboard widget.
+- Manifest texts, messages and documentation in English, French, German and Spanish.
+- A cover image drawn for the integration.
+
+### Removed
+
+- The demo devices, the Open-Meteo weather example and their manifest entries, tests and documentation.
+
+### Changed
+
+- The SDK `@gladysassistant/integration-sdk` is at its latest version (0.16.1, no upgrade was available).
 
 [Unreleased]: https://github.com/gboulvin/gladys-ironos/commits/main
