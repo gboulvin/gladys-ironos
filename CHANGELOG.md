@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-06
+
 ### Added
 
 - First version of the IronOS integration for the Pinecil V2: tip temperature, writable setpoint, input voltage, handle temperature, power and status, read through a local Bluetooth bridge.
@@ -25,4 +27,5 @@ the notes of the version's GitHub Release.
 
 - The SDK `@gladysassistant/integration-sdk` is at its latest version (0.16.1, no upgrade was available).
 
-[Unreleased]: https://github.com/gboulvin/gladys-ironos/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-ironos/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-ironos/releases/tag/v1.1.0

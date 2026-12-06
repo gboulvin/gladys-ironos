@@ -8,8 +8,8 @@
     "de": "Pinecil-V2-Lötkolben (IronOS): Temperatur, Solltemperatur, Spannung, Status",
     "es": "Soldador Pinecil V2 (IronOS): temperatura, consigna, voltaje y estado"
   },
-  "version": "1.0.0",
-  "docker_image": "ghcr.io/gboulvin/gladys-ironos:1.0.0",
+  "version": "1.1.0",
+  "docker_image": "ghcr.io/gboulvin/gladys-ironos:1.1.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-ironos/main/cover.png",
   "categories": ["appliances"],
