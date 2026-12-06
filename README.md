@@ -2,7 +2,7 @@
 
 Pinecil V2 soldering iron (IronOS): temperature, setpoint, voltage, status
 
-_Intégration IronOS pour Gladys Assistant._
+_Intégration IronOS pour Gladys Assistant. Local only: the Pinecil V2 is reached through a local Bluetooth bridge, see [docs/en.md](docs/en.md)._
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
 
